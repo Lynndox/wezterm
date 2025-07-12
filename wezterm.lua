@@ -54,6 +54,7 @@ tabline.setup({
 	extensions = {},
 })
 
+require("reset").apply_to_config(config)
 tabline.apply_to_config(config)
 tmux.apply_to_config(config, {})
 
