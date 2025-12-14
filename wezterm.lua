@@ -10,7 +10,7 @@ config.colors = wezterm.color.load_scheme(wezterm.config_dir .. "/colors/tokyo-n
 
 config.initial_cols = 80
 config.initial_rows = 24
-config.font_size = 20
+config.font_size = 24
 
 config.leader = { key = "b", mods = "CTRL", timeout_milliseconds = 2000 }
 

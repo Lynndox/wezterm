@@ -8,43 +8,46 @@ local act = wezterm.action
 function M.apply_to_config(config, opts)
 	local pane_resize = opts.pane_resize or 5
 
+	-- disable wayland since it seems to break launching on Hyprland
+	config.enable_wayland = false
+
 	local keys = {
 		-- "standard" tmux bindings
 
 		-- Tabs
-		{ key = "c", mods = "LEADER", action = act.SpawnTab("CurrentPaneDomain") },
+		{ key = "c", mods = "LEADER",      action = act.SpawnTab("CurrentPaneDomain") },
 		{ key = "c", mods = "LEADER|CTRL", action = act.SpawnTab("CurrentPaneDomain") },
 		{
 			key = "d",
 			mods = "LEADER|CTRL",
 			action = act.CloseCurrentTab({ confirm = true }),
 		},
-		{ key = "p", mods = "LEADER", action = act.ActivateTabRelative(-1) },
+		{ key = "p", mods = "LEADER",      action = act.ActivateTabRelative(-1) },
 		{ key = "p", mods = "LEADER|CTRL", action = act.ActivateTabRelative(-1) },
-		{ key = "n", mods = "LEADER", action = act.ActivateTabRelative(1) },
+		{ key = "n", mods = "LEADER",      action = act.ActivateTabRelative(1) },
 		{ key = "n", mods = "LEADER|CTRL", action = act.ActivateTabRelative(1) },
-		{ key = "l", mods = "LEADER", action = act.ActivateLastTab },
+		{ key = "l", mods = "LEADER",      action = act.ActivateLastTab },
 		{ key = "l", mods = "LEADER|CTRL", action = act.ActivateLastTab },
 
 		-- Panes
-		{ key = "{", mods = "LEADER", action = act.RotatePanes("CounterClockwise") },
+		{ key = "{", mods = "LEADER",      action = act.RotatePanes("CounterClockwise") },
 		{ key = "{", mods = "LEADER|CTRL", action = act.RotatePanes("CounterClockwise") },
-		{ key = "}", mods = "LEADER", action = act.RotatePanes("Clockwise") },
+		{ key = "}", mods = "LEADER",      action = act.RotatePanes("Clockwise") },
 		{ key = "}", mods = "LEADER|CTRL", action = act.RotatePanes("Clockwise") },
 		-- { key = "q",          mods = "LEADER",      action = act.PaneSelect({ mode = "Activate" }) },
 		-- { key = "z",          mods = "LEADER",      action = act.TogglePaneZoomState },
 		-- { key = "!",          mods = "LEADER",      action = M.action.MovePaneToNewTab },
-		{ key = "x", mods = "LEADER", action = act.CloseCurrentPane({ confirm = true }) },
+		{ key = "x", mods = "LEADER",      action = act.CloseCurrentPane({ confirm = true }) },
 		{ key = "x", mods = "LEADER|CTRL", action = act.CloseCurrentPane({ confirm = true }) },
 
 		-- Navigation
-		{ key = "h", mods = "LEADER", action = act.ActivatePaneDirection("Left") },
+		{ key = "h", mods = "LEADER",      action = act.ActivatePaneDirection("Left") },
 		{ key = "h", mods = "LEADER|CTRL", action = act.ActivatePaneDirection("Left") },
-		{ key = "j", mods = "LEADER", action = act.ActivatePaneDirection("Down") },
+		{ key = "j", mods = "LEADER",      action = act.ActivatePaneDirection("Down") },
 		{ key = "j", mods = "LEADER|CTRL", action = act.ActivatePaneDirection("Down") },
-		{ key = "k", mods = "LEADER", action = act.ActivatePaneDirection("Up") },
+		{ key = "k", mods = "LEADER",      action = act.ActivatePaneDirection("Up") },
 		{ key = "k", mods = "LEADER|CTRL", action = act.ActivatePaneDirection("Up") },
-		{ key = "l", mods = "LEADER", action = act.ActivatePaneDirection("Right") },
+		{ key = "l", mods = "LEADER",      action = act.ActivatePaneDirection("Right") },
 		{ key = "l", mods = "LEADER|CTRL", action = act.ActivatePaneDirection("Right") },
 
 		-- Resizing Panes
@@ -82,16 +85,16 @@ function M.apply_to_config(config, opts)
 		},
 
 		-- Splitting Panes
-		{ key = "\\", mods = "LEADER", action = act.SplitHorizontal({ domain = "CurrentPaneDomain" }) },
-		{ key = "\\", mods = "LEADER|CTRL", action = act.SplitHorizontal({ domain = "CurrentPaneDomain" }) },
-		{ key = "-", mods = "LEADER", action = act.SplitVertical({ domain = "CurrentPaneDomain" }) },
-		{ key = "-", mods = "LEADER|CTRL", action = act.SplitVertical({ domain = "CurrentPaneDomain" }) },
+		{ key = "\\", mods = "LEADER",            action = act.SplitHorizontal({ domain = "CurrentPaneDomain" }) },
+		{ key = "\\", mods = "LEADER|CTRL",       action = act.SplitHorizontal({ domain = "CurrentPaneDomain" }) },
+		{ key = "-",  mods = "LEADER",            action = act.SplitVertical({ domain = "CurrentPaneDomain" }) },
+		{ key = "-",  mods = "LEADER|CTRL",       action = act.SplitVertical({ domain = "CurrentPaneDomain" }) },
 
 		-- Swapping Windows
-		{ key = "<", mods = "LEADER|SHIFT", action = act.MoveTabRelative(-1) },
-		{ key = "<", mods = "LEADER|CTRL|SHIFT", action = act.MoveTabRelative(-1) },
-		{ key = ">", mods = "LEADER|SHIFT", action = act.MoveTabRelative(1) },
-		{ key = ">", mods = "LEADER|CTRL|SHIFT", action = act.MoveTabRelative(1) },
+		{ key = "<",  mods = "LEADER|SHIFT",      action = act.MoveTabRelative(-1) },
+		{ key = "<",  mods = "LEADER|CTRL|SHIFT", action = act.MoveTabRelative(-1) },
+		{ key = ">",  mods = "LEADER|SHIFT",      action = act.MoveTabRelative(1) },
+		{ key = ">",  mods = "LEADER|CTRL|SHIFT", action = act.MoveTabRelative(1) },
 	}
 
 	local index_offset = config.tab_and_split_indices_are_zero_based and 0 or 1
@@ -110,10 +113,10 @@ function M.apply_to_config(config, opts)
 		config.key_tables = {}
 	end
 	config.key_tables.resize_pane = {
-		{ key = "h", mods = "SHIFT", action = act.AdjustPaneSize({ "Left", pane_resize }) },
-		{ key = "j", mods = "SHIFT", action = act.AdjustPaneSize({ "Down", pane_resize }) },
-		{ key = "k", mods = "SHIFT", action = act.AdjustPaneSize({ "Up", pane_resize }) },
-		{ key = "l", mods = "SHIFT", action = act.AdjustPaneSize({ "Right", pane_resize }) },
+		{ key = "h",      mods = "SHIFT",          action = act.AdjustPaneSize({ "Left", pane_resize }) },
+		{ key = "j",      mods = "SHIFT",          action = act.AdjustPaneSize({ "Down", pane_resize }) },
+		{ key = "k",      mods = "SHIFT",          action = act.AdjustPaneSize({ "Up", pane_resize }) },
+		{ key = "l",      mods = "SHIFT",          action = act.AdjustPaneSize({ "Right", pane_resize }) },
 		{ key = "Escape", action = act.PopKeyTable },
 	}
 end
